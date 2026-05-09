@@ -21,7 +21,7 @@ const Navbar = () => {
         <div className="flex items-center gap-2">
           <img src="/assets/heroCharacter.png" alt="Logo" className="w-10 h-10 rounded-full object-cover border border-pink-500" />
           <span className="text-white font-bold text-xl tracking-tighter">
-            MOCHI<span className="text-pink-500">NIUU</span>
+            MOCHI<span className="text-pink-500">NIIUUU</span>
           </span>
         </div>
 
