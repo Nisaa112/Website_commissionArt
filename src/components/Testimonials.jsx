@@ -46,8 +46,8 @@ const Testimonials = () => {
   // Fungsi untuk mendeteksi posisi kartu saat ini agar dots berubah
   const onDragEnd = () => {
     const x = dragX.get();
-    // Menghitung index berdasarkan lebar kartu (di HP kartu memenuhi layar)
-    const cardWidth = window.innerWidth < 768 ? window.innerWidth - 48 : 450;
+    // Menyesuaikan kalkulasi lebar kartu di mobile
+    const cardWidth = window.innerWidth < 768 ? window.innerWidth * 0.85 : 450;
     const newIndex = Math.round(Math.abs(x) / cardWidth);
     
     if (newIndex >= 0 && newIndex < reviews.length) {
@@ -90,7 +90,7 @@ const Testimonials = () => {
               {reviews.map((rev, i) => (
                 <motion.div
                   key={i}
-                  className="w-[calc(100vw-48px)] md:w-auto md:min-w-[450px] p-8 md:p-10 rounded-[2rem] bg-white border-2 border-black relative overflow-hidden group shrink-0 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[-2px] transition-all duration-300"
+                  className="w-[85vw] sm:w-[88vw] md:w-auto md:min-w-[450px] p-8 md:p-10 rounded-[2rem] bg-white border-2 border-black relative overflow-hidden group shrink-0 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[-2px] transition-all duration-300"
                 >
                   {/* Ikon Kutip Bergaya Pop Art */}
                   <Quote 
