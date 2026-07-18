@@ -1,93 +1,58 @@
 import { motion } from 'framer-motion';
-import { MessageSquare, Pencil, Paintbrush, Mail } from 'lucide-react';
+import { MessageSquare, Image, CheckCircle, CreditCard, Pencil, HelpCircle, Gift } from 'lucide-react';
 
 const Process = () => {
   const steps = [
-    { id: '01', title: 'Discussion', icon: <MessageSquare size={24} />, desc: 'We discuss your idea, details, and references.' },
-    { id: '02', title: 'Sketch', icon: <Pencil size={24} />, desc: 'I will send the sketch for your approval.' },
-    { id: '03', title: 'Rendering', icon: <Paintbrush size={24} />, desc: 'I will complete the artwork with full details.' },
-    { id: '04', title: 'Delivery', icon: <Mail size={24} />, desc: 'You will receive the final high quality artwork!' },
+    { id: '01', title: 'Contact me', icon: <MessageSquare size={20} />, desc: 'Hubungi saya melalui kontak yang tersedia.', bg: 'bg-[#7298c7]', text: 'text-white' },
+    { id: '02', title: 'Send references', icon: <Image size={20} />, desc: 'Kirimkan referensi visual karakter Anda.', bg: 'bg-[#f3d98f]', text: 'text-black' },
+    { id: '03', title: 'Confirm price', icon: <CheckCircle size={20} />, desc: 'Konfirmasi total harga dan kesepakatan.', bg: 'bg-[#e6fa70]', text: 'text-black' },
+    { id: '04', title: 'Payment', icon: <CreditCard size={20} />, desc: 'Lakukan pembayaran penuh atau DP 50%.', bg: 'bg-[#7298c7]', text: 'text-white' },
+    { id: '05', title: 'Sketch', icon: <Pencil size={20} />, desc: 'Pengerjaan sketsa kasar karakter untuk Anda tinjau.', bg: 'bg-[#f3d98f]', text: 'text-black' },
+    { id: '06', title: 'Revisions', icon: <HelpCircle size={20} />, desc: 'Tahap perbaikan jika ada bagian yang kurang cocok.', bg: 'bg-[#e6fa70]', text: 'text-black' },
+    { id: '07', title: 'Final artwork', icon: <Gift size={20} />, desc: 'Penyelesaian pewarnaan dan pengiriman file resolusi tinggi.', bg: 'bg-[#e6fa70]', text: 'text-black' },
   ];
 
-  // Variasi animasi untuk stagger effect
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
-  };
-
   return (
-    <section id="process" className="py-32 bg-[#05050a] relative overflow-hidden">
-      {/* Background Decorative Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-1/2 bg-purple-600/5 blur-[120px] pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-20">
-          <motion.h2 
-            initial={{ opacity: 0, y: -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="text-white font-serif text-4xl mb-4 tracking-tight"
-          >
-            How It Works <span className="text-purple-500 font-sans ml-2 text-2xl">✦✦</span>
-          </motion.h2>
-          <p className="text-gray-500 text-sm tracking-[0.2em] uppercase">The Creative Journey</p>
+    <section id="process" className="py-24 bg-white border-t-2 border-black overflow-hidden">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-white bg-black inline-block px-4 py-2 border-2 border-black font-black text-3xl mb-4 rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            How To Order <span className="text-[#e6fa70] ml-2">✦✦</span>
+          </h2>
+          <p className="text-[#5b5b5b] text-xs tracking-wider uppercase font-bold mt-2">Alur Proses Pengerjaan Komisi</p>
         </div>
 
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-4 gap-12 relative"
-        >
+        {/* Timeline Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4 relative">
           {steps.map((step, i) => (
-            <motion.div 
-              key={i} 
-              variants={itemVariants}
-              className="flex flex-col items-center text-center group"
-            >
-              {/* Icon Container */}
-              <div className="relative mb-8">
-                {/* Outer Glow (Visible on Hover) */}
-                <div className="absolute inset-0 bg-purple-500/20 rounded-full blur-xl scale-0 group-hover:scale-150 transition-transform duration-500 opacity-0 group-hover:opacity-100" />
-                
-                {/* Step ID Badge */}
-                <div className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center text-[10px] font-black text-white z-20 shadow-lg border border-white/20">
+            <div key={i} className="flex flex-col items-center text-center group relative">
+              
+              {/* Badge Stiker */}
+              <div className="relative mb-4">
+                <div className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-black flex items-center justify-center text-[10px] font-black text-[#e6fa70] z-20 border border-white">
                   {step.id}
                 </div>
 
-                {/* Glassmorphism Circle */}
-                <div className="w-24 h-24 rounded-[2rem] bg-gradient-to-b from-white/10 to-white/[0.02] border border-white/10 backdrop-blur-md flex items-center justify-center relative z-10 transition-all duration-500 group-hover:border-purple-500/50 group-hover:shadow-[0_0_30px_rgba(168,85,247,0.15)] group-hover:-rotate-6">
-                  <div className="text-purple-400 group-hover:text-white group-hover:scale-110 transition-all duration-500">
-                    {step.icon}
-                  </div>
+                <div className={`w-16 h-16 rounded-2xl border-2 border-black flex items-center justify-center relative z-10 transition-all duration-300 group-hover:rotate-[-6deg] shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] ${step.bg} ${step.text}`}>
+                  {step.icon}
                 </div>
-
-                {/* Connecting Line (Desktop) */}
-                {i !== 3 && (
-                  <div className="hidden lg:block absolute top-1/2 left-[120%] w-full h-[1px] bg-gradient-to-r from-purple-500/50 via-purple-500/10 to-transparent -z-0">
-                    <div className="absolute right-0 -top-1 w-2 h-2 rounded-full bg-purple-500/20" />
-                  </div>
-                )}
               </div>
 
-              {/* Content */}
-              <h3 className="text-white font-bold text-lg mb-3 tracking-wide group-hover:text-purple-400 transition-colors">
+              {/* Detail Langkah */}
+              <h3 className="text-black font-black text-sm mb-1 group-hover:text-[#7298c7] transition-colors leading-tight">
                 {step.title}
               </h3>
-              <p className="text-gray-500 text-xs leading-relaxed max-w-[200px] font-medium">
+              <p className="text-[#5b5b5b] text-[11px] leading-relaxed max-w-[130px] font-bold">
                 {step.desc}
               </p>
-            </motion.div>
+
+              {/* Garis Penghubung (untuk tampilan Desktop) */}
+              {i !== steps.length - 1 && (
+                <div className="hidden lg:block absolute top-8 left-[65%] w-[80%] h-[2px] bg-black -z-0" />
+              )}
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

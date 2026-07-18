@@ -7,6 +7,8 @@ import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import Contact from './components/Contact';
+import TermsOfService from './components/TermsOfService';
+import WillWontDraw from './components/WillWontDraw';
 
 function App() {
   return (
@@ -15,6 +17,8 @@ function App() {
       <Hero />
       <Gallery />
       <Pricing />
+      <TermsOfService/>
+      <WillWontDraw/>
       <Process />
       <Testimonials />
       <FAQ />

@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useMotionValue } from 'framer-motion';
 import { Star, Quote } from 'lucide-react';
 
 const Testimonials = () => {
@@ -11,10 +11,30 @@ const Testimonials = () => {
   const dragX = useMotionValue(0);
 
   const reviews = [
-    { name: 'Hikari', img: '/assets/castorice.png', text: 'The artwork is absolutely stunning! Exactly what I imagined and more. Highly recommended!', stars: 5 },
-    { name: 'Ren', img: '/assets/evernight.png', text: 'Super friendly and professional! The process was smooth and the result is perfect.', stars: 5 },
-    { name: 'Yuki', img: '/assets/castorice2.png', text: 'Incredible attention to detail. Mochi really knows how to bring characters to life.', stars: 5 },
-    { name: 'Aoi', img: '/assets/evernight2.png', text: 'The lighting and colors are just magical. Best commission experience ever!', stars: 5 },
+    { 
+      name: 'Sarah Amalia', 
+      img: '/assets/castorice.png', 
+      text: 'Hasil gambarnya sangat bagus dan sesuai dengan ekspektasi saya! Detailnya rapi sekali. Sangat direkomendasikan!', 
+      stars: 5 
+    },
+    { 
+      name: 'David Miller', 
+      img: '/assets/evernight.png', 
+      text: 'Super friendly and professional! The process was extremely smooth, updates were frequent, and the final piece is incredible.', 
+      stars: 5 
+    },
+    { 
+      name: 'Aditya Pratama', 
+      img: '/assets/castorice2.png', 
+      text: 'Komunikasi sangat mudah dan ramah. Mochi benar-benar bisa menghidupkan konsep karakter OC saya dengan sangat baik!', 
+      stars: 5 
+    },
+    { 
+      name: 'Emily Watson', 
+      img: '/assets/evernight2.png', 
+      text: 'The colors and lighting are absolutely magical. Hands down the best art commission experience I have ever had!', 
+      stars: 5 
+    },
   ];
 
   useEffect(() => {
@@ -36,23 +56,25 @@ const Testimonials = () => {
   };
 
   return (
-    <section id="testimonials" className="py-24 bg-[#05050a] overflow-hidden">
+    <section id="testimonials" className="py-24 bg-white border-t-2 border-black overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         
-        {/* Header Section */}
-        <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-4 text-center md:text-left">
+        {/* --- HEADER SECTION --- */}
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-4 text-center md:text-left">
           <div>
-            <h2 className="text-white font-serif text-3xl md:text-4xl mb-2">
-              What My Clients Say <span className="text-purple-500 font-sans ml-1">+</span>
+            <div className="inline-block px-3 py-1 bg-[#e6fa70] border-2 border-black text-black text-xs font-black uppercase tracking-wider mb-3 rounded-md shadow-[2px_2px_0px_0px_#000]">
+              Testimoni Klien
+            </div>
+            <h2 className="text-[#5b5b5b] font-black text-3xl md:text-4xl">
+              What My Clients Say <span className="text-[#7298c7] font-sans">+</span>
             </h2>
-            <p className="text-gray-500 text-xs tracking-widest uppercase">Trusted by creators worldwide</p>
           </div>
-          <span className="text-gray-700 text-[10px] uppercase tracking-widest italic hidden md:block">
-            Drag to explore →
+          <span className="px-3 py-1.5 border-2 border-black bg-white text-[#5b5b5b] text-xs font-black uppercase tracking-wider hidden md:inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            Geser untuk melihat →
           </span>
         </div>
 
-        {/* Carousel Container */}
+        {/* --- CAROUSEL CONTAINER --- */}
         <div className="relative">
           <motion.div 
             ref={carousel} 
@@ -63,41 +85,46 @@ const Testimonials = () => {
               style={{ x: dragX }}
               dragConstraints={{ right: 0, left: -width }}
               onDragEnd={onDragEnd}
-              className="flex gap-6"
+              className="flex gap-6 py-4"
             >
               {reviews.map((rev, i) => (
                 <motion.div
                   key={i}
-                  // Responsive Width: 
-                  // Di HP (Mobile): w-[calc(100vw-48px)] -> 1 kartu pas selayar hp
-                  // Di Desktop: min-w-[450px]
-                  className="w-[calc(100vw-48px)] md:w-auto md:min-w-[450px] p-8 md:p-10 rounded-[2.5rem] bg-[#0c0c1d] border border-white/5 relative overflow-hidden group transition-all duration-500 hover:border-purple-500/30 shrink-0"
+                  className="w-[calc(100vw-48px)] md:w-auto md:min-w-[450px] p-8 md:p-10 rounded-[2rem] bg-white border-2 border-black relative overflow-hidden group shrink-0 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[-2px] transition-all duration-300"
                 >
+                  {/* Ikon Kutip Bergaya Pop Art */}
                   <Quote 
-                    className="absolute -top-4 -right-4 w-24 h-24 text-purple-500/5 group-hover:text-purple-500/10 transition-colors duration-700" 
+                    className="absolute -top-4 -right-4 w-24 h-24 text-gray-100 group-hover:text-[#f3d98f]/20 transition-colors duration-500" 
                     strokeWidth={1}
                   />
 
                   <div className="relative z-10">
+                    {/* Bintang Rating */}
                     <div className="flex gap-1 mb-6">
                       {[...Array(rev.stars)].map((_, s) => (
-                        <Star key={s} size={12} fill="#facc15" className="text-yellow-500" />
+                        <div key={s} className="w-6 h-6 rounded-md bg-[#f3d98f] border border-black flex items-center justify-center shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">
+                          <Star size={12} fill="black" className="text-black" />
+                        </div>
                       ))}
                     </div>
 
-                    <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-8 italic font-light min-h-[100px]">
+                    {/* Teks Ulasan */}
+                    <p className="text-[#5b5b5b] text-sm md:text-base leading-relaxed mb-8 italic font-bold min-h-[100px]">
                       "{rev.text}"
                     </p>
 
-                    <div className="flex items-center gap-4">
-                      <img 
-                        src={rev.img} 
-                        alt={rev.name} 
-                        className="w-10 h-10 rounded-full object-cover border-2 border-white/10" 
-                      />
+                    <div className="flex items-center gap-4 pt-4 border-t-2 border-dashed border-gray-200">
+                      {/* Avatar Frame Stiker */}
+                      <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                        <img 
+                          src={rev.img} 
+                          alt={rev.name} 
+                          className="w-full h-full object-cover" 
+                        />
+                      </div>
                       <div>
-                        <h4 className="text-white font-bold text-sm">{rev.name}</h4>
-                        <p className="text-purple-500/60 text-[10px] font-bold uppercase tracking-widest">Client</p>
+                        <h4 className="text-black font-black text-sm">{rev.name}</h4>
+                        <p className="text-[#7298c7] text-[10px] font-black uppercase tracking-wider">Client / Commissioner</p>
                       </div>
                     </div>
                   </div>
@@ -107,17 +134,17 @@ const Testimonials = () => {
           </motion.div>
         </div>
 
-        {/* Navigation Dots (Aktif mengikuti scroll) */}
-        <div className="flex justify-center gap-2 mt-12">
+        {/* --- NAVIGATION DOTS (Gaya Stiker Kotak) --- */}
+        <div className="flex justify-center gap-3 mt-12">
           {reviews.map((_, i) => (
             <motion.div
               key={i}
               initial={false}
               animate={{ 
-                width: activeIndex === i ? 24 : 8,
-                backgroundColor: activeIndex === i ? "#a855f7" : "#333" 
+                width: activeIndex === i ? 28 : 12,
+                backgroundColor: activeIndex === i ? "#e6fa70" : "#ffffff",
               }}
-              className="h-1.5 rounded-full transition-colors duration-300"
+              className="h-3 rounded-md border-2 border-black transition-colors duration-300 shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]"
             />
           ))}
         </div>
